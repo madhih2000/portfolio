@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Muhammed Madhih — Full Stack GenAI Engineer</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script type="module" src="https://unpkg.com/@splinetool/viewer@1.9.82/build/spline-viewer.js"></script>
+  <script src="https://unpkg.com/@phosphor-icons/web@2.0.3"></script>
+</head>
+<body>
+
+  <!-- Noise Overlay -->
+  <div class="noise"></div>
+
+  <!-- Custom Cursor -->
+  <div class="cursor-dot"></div>
+  <div class="cursor-ring"></div>
+
+  <!-- Floating Particles -->
+  <div class="particles" id="particles"></div>
+
+  <!-- ============================================================
+       PRELOADER
+       ============================================================ -->
+  <div class="preloader">
+    <div class="preloader-brain">
+      <svg viewBox="0 0 100 100">
+        <defs>
+          <linearGradient id="brainGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#4f7dff"/>
+            <stop offset="50%" style="stop-color:#915EFF"/>
+            <stop offset="100%" style="stop-color:#ec4899"/>
+          </linearGradient>
+        </defs>
+        <path class="brain-path" d="M20,50 Q30,20 50,25 Q70,30 75,50 Q80,70 60,80 Q40,85 25,70 Q15,60 20,50"/>
+        <path class="brain-path" d="M35,30 L50,50 L65,35 M50,50 L50,75 M30,55 L50,50 L70,55"/>
+        <path class="brain-path" d="M25,45 L40,40 L55,45 L70,40 M30,65 L45,60 L60,65 L75,60"/>
+        <circle cx="50" cy="50" r="3" fill="url(#brainGrad)" opacity="0"/>
+        <circle cx="35" cy="30" r="2" fill="url(#brainGrad)" opacity="0"/>
+        <circle cx="65" cy="35" r="2" fill="url(#brainGrad)" opacity="0"/>
+        <circle cx="50" cy="75" r="2" fill="url(#brainGrad)" opacity="0"/>
+        <circle cx="30" cy="55" r="2" fill="url(#brainGrad)" opacity="0"/>
+        <circle cx="70" cy="55" r="2" fill="url(#brainGrad)" opacity="0"/>
+      </svg>
+    </div>
+    <div class="preloader-text">Initializing Neural Network</div>
+    <div class="progress-pct">0%</div>
+    <div class="progress-wrap"><div class="progress-bar"></div></div>
+  </div>
+
+  <!-- ============================================================
+       NAVIGATION
+       ============================================================ -->
+  <nav class="nav">
+    <div class="nav-logo">MADHIH</div>
+    <ul class="nav-links">
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#techstack">Tech Stack</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#resume">Resume</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="theme-toggle" id="themeToggle" title="Toggle light / dark mode">
+      <i class="ph ph-sun" id="themeIcon"></i>
+    </button>
+    <div class="nav-hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#hero">Home</a>
+    <a href="#about">About</a>
+    <a href="#techstack">Tech Stack</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </div>
+
+  <!-- ============================================================
+       MAIN CONTENT
+       ============================================================ -->
+  <div class="main-content">
+
+    <!-- ==================== HERO ==================== -->
+    <section class="hero" id="hero">
+      <canvas id="hero-3d-canvas"></canvas>
+      <div class="hero-grid-overlay"></div>
+      <div class="hero-vignette"></div>
+      <div class="glow-orb orb-a"></div>
+      <div class="glow-orb orb-b"></div>
+
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="pulse-dot"></span>
+          Full Stack GenAI Engineer
+        </div>
+        <h1 class="hero-title">Hi, I'm <span class="gradient-text">Madhih</span></h1>
+        <p class="hero-role">Building Intelligent Systems with AI, Data & Cloud</p>
+        <p class="hero-desc">
+          I architect production-grade RAG platforms, multi-agent research systems,
+          and scalable AI infrastructure — from knowledge graphs to GPU-orchestrated LLM deployment.
+        </p>
+        <div class="hero-ctas">
+          <a href="#projects" class="btn-primary"><i class="ph ph-rocket-launch"></i> View My Work</a>
+          <a href="#contact" class="btn-secondary"><i class="ph ph-envelope-simple"></i> Get in Touch</a>
+        </div>
+      </div>
+
+      <div class="hero-scroll-hint">
+        <span>Scroll</span>
+        <div class="scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- ==================== ABOUT (Spline Robot) ==================== -->
+    <section class="section about" id="about">
+      <div class="glow-orb orb-c"></div>
+      <div class="section-header">
+        <span class="section-label">About Me</span>
+        <h2 class="section-title">Crafting Intelligence,<br>Engineering Impact</h2>
+        <div class="section-divider"></div>
+      </div>
+
+      <div class="about-layout">
+        <div class="about-spline-wrap">
+          <!--
+            Spline 3D Interactive Robot — follows cursor globally.
+            Replace this URL with your own Spline scene if desired.
+            The scene below is the official Spline "follow cursor" demo.
+          -->
+          <spline-viewer
+            url="https://prod.spline.design/PBQQBw8bfXDhBo7w/scene.splinecode"
+            events-target="global"
+            background="transparent"
+            loading-anim-type="spinner-small-dark"
+          ></spline-viewer>
+        </div>
+
+        <div>
+          <div class="about-bio">
+            <h3>Engineer. Builder. Problem Solver.</h3>
+            <p>
+              I'm a <span class="hl">Full Stack GenAI Engineer</span> at Crédit Agricole CIB,
+              architecting production RAG platforms and multi-agent AI systems in regulated
+              financial environments. With dual degrees from <span class="hl">NUS</span> —
+              B.Sc. in Data Science and M.Sc. in Industry 4.0 — I bridge cutting-edge
+              AI research with real-world deployment.
+            </p>
+            <p>
+              From building <span class="hl">GraphRAG pipelines</span> with Neo4j to
+              orchestrating LLMs on-premise with RunAI, I've shipped solutions across
+              maritime analytics, electric vehicle routing, and financial AI.
+            </p>
+          </div>
+
+          <div class="skills-wrap">
+            <div class="skill-tag"><i class="ph ph-brain"></i> LangChain</div>
+            <div class="skill-tag"><i class="ph ph-graph"></i> Neo4j</div>
+            <div class="skill-tag"><i class="ph ph-cloud"></i> AWS</div>
+            <div class="skill-tag"><i class="ph ph-code"></i> Python</div>
+            <div class="skill-tag"><i class="ph ph-database"></i> PostgreSQL</div>
+            <div class="skill-tag"><i class="ph ph-cube"></i> Kubernetes</div>
+            <div class="skill-tag"><i class="ph ph-lightning"></i> Spark</div>
+            <div class="skill-tag"><i class="ph ph-robot"></i> TensorFlow</div>
+            <div class="skill-tag"><i class="ph ph-flow-arrow"></i> Terraform</div>
+            <div class="skill-tag"><i class="ph ph-chart-line-up"></i> Scikit-learn</div>
+            <div class="skill-tag"><i class="ph ph-terminal"></i> Scala</div>
+            <div class="skill-tag"><i class="ph ph-atom"></i> React</div>
+          </div>
+
+          <div class="about-stats-row">
+            <div class="stat-card"><div class="stat-num">4+</div><div class="stat-lbl">Years Exp</div></div>
+            <div class="stat-card"><div class="stat-num">5</div><div class="stat-lbl">Companies</div></div>
+            <div class="stat-card"><div class="stat-num">2</div><div class="stat-lbl">Degrees</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TECH STACK (3D Keyboard) ==================== -->
+    <section class="section techstack-section" id="techstack">
+      <div class="glow-orb orb-b" style="top:-100px;left:-100px;"></div>
+      <div class="section-header">
+        <span class="section-label">Tech Stack</span>
+        <h2 class="section-title">Tools I Work With</h2>
+        <div class="section-divider"></div>
+      </div>
+
+      <div class="techstack-layout">
+        <div class="techstack-info">
+          <h3>Full Stack GenAI Toolkit</h3>
+          <p>
+            From <span class="hl">Python & Scala</span> for data engineering to
+            <span class="hl">LangChain & Neo4j</span> for RAG pipelines, and
+            <span class="hl">Kubernetes & Terraform</span> for production infrastructure —
+            every key represents a tool I've shipped production code with.
+          </p>
+
+          <div class="techstack-categories">
+            <div class="ts-category">
+              <div class="ts-cat-icon" style="background:rgba(79,125,255,0.12);color:#4f7dff;"><i class="ph ph-code"></i></div>
+              <div>
+                <div class="ts-cat-title">Languages & Scripting</div>
+                <div class="ts-cat-items">Python, R, Java, Scala, SQL, Bash</div>
+              </div>
+            </div>
+            <div class="ts-category">
+              <div class="ts-cat-icon" style="background:rgba(145,94,255,0.12);color:#915eff;"><i class="ph ph-brain"></i></div>
+              <div>
+                <div class="ts-cat-title">ML & GenAI</div>
+                <div class="ts-cat-items">TensorFlow, Scikit-learn, LangChain, LangGraph, XGBoost, OpenCV, Agno, Groq</div>
+              </div>
+            </div>
+            <div class="ts-category">
+              <div class="ts-cat-icon" style="background:rgba(34,211,238,0.12);color:#22d3ee;"><i class="ph ph-database"></i></div>
+              <div>
+                <div class="ts-cat-title">Data & Infrastructure</div>
+                <div class="ts-cat-items">Spark, AWS, Kubernetes, Docker, Terraform, Neo4j, FalkorDB, MongoDB, PostgreSQL, Redis</div>
+              </div>
+            </div>
+            <div class="ts-category">
+              <div class="ts-cat-icon" style="background:rgba(236,72,153,0.12);color:#ec4899;"><i class="ph ph-globe"></i></div>
+              <div>
+                <div class="ts-cat-title">Web & Tools</div>
+                <div class="ts-cat-items">React, Flask, Git, REST APIs, ArgoCD, RunAI, Streamlit, Tableau</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="techstack-scene-wrap">
+          <canvas id="techstack-3d-canvas"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== EXPERIENCE ==================== -->
+    <section class="section" id="experience">
+      <div class="glow-orb orb-a" style="top:20%;left:-200px;"></div>
+      <div class="section-header">
+        <span class="section-label">Experience</span>
+        <h2 class="section-title">Where I've Made<br>an Impact</h2>
+        <div class="section-divider"></div>
+      </div>
+      <div class="exp-timeline">
+        <div class="exp-item">
+          <div class="exp-date">July 2025 — Present</div>
+          <div class="exp-role">Junior Data Engineer</div>
+          <div class="exp-company">Crédit Agricole CIB</div>
+          <div class="exp-desc">Architected on-premise RAG platform with GraphRAG (Neo4j, FalkorDB), built serverless AWS ingestion pipelines, designed multi-agent research systems using Agno, deployed production GenAI apps with ArgoCD & Kubernetes.</div>
+        </div>
+        <div class="exp-item">
+          <div class="exp-date">May 2024 — Aug 2024</div>
+          <div class="exp-role">Data Scientist Intern</div>
+          <div class="exp-company">Wärtsilä Singapore</div>
+          <div class="exp-desc">Optimized pipelines with ClickHouse/DuckDB (35% speed boost), built MultiHeadedAttention time-series models (20% forecast improvement), developed vessel track segmentation SDKs.</div>
+        </div>
+        <div class="exp-item">
+          <div class="exp-date">May 2023 — Aug 2023</div>
+          <div class="exp-role">Data Scientist Intern</div>
+          <div class="exp-company">PSA BDP</div>
+          <div class="exp-desc">Built computational geometry algorithms for instantaneous vessel detection at ports. Developed predictive ETA models using real-time maritime data.</div>
+        </div>
+        <div class="exp-item">
+          <div class="exp-date">May 2022 — Jul 2022</div>
+          <div class="exp-role">Intern (D&AI)</div>
+          <div class="exp-company">TVS Motor Company</div>
+          <div class="exp-desc">Formulated optimal EV routing algorithms deployed as interactive web applications using Flask, OpenStreetMap, and HERE Maps.</div>
+        </div>
+        <div class="exp-item">
+          <div class="exp-date">Jan 2021 — Jun 2021</div>
+          <div class="exp-role">Data Science Trainee</div>
+          <div class="exp-company">DataSpark Pte Ltd</div>
+          <div class="exp-desc">Built Plotly & RStudio dashboards, enhanced production Scala algorithms (40% consistency improvement), designed edge-case test scenarios.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PROJECTS (with 3D scenes) ==================== -->
+    <section class="section projects-section" id="projects">
+      <div class="glow-orb orb-b" style="top:-100px;right:-100px;"></div>
+      <div class="glow-orb orb-c" style="bottom:-100px;left:-100px;"></div>
+      <div class="section-header">
+        <span class="section-label">Projects</span>
+        <h2 class="section-title">Things I've Built</h2>
+        <div class="section-divider"></div>
+      </div>
+
+      <div class="projects-grid">
+        <!-- Card 1: Knowledge Graph -->
+        <div class="proj-card" data-scene="knowledge-graph">
+          <div class="proj-visual" style="background:linear-gradient(135deg,#1a1040,#2d1b69);"></div>
+          <div class="proj-body">
+            <div class="proj-tag">Enterprise AI</div>
+            <div class="proj-name">GraphRAG Knowledge Platform</div>
+            <div class="proj-desc">Production RAG combining vector retrieval with knowledge graphs for multi-hop reasoning across financial datasets.</div>
+            <div class="proj-stack"><span>Neo4j</span><span>FalkorDB</span><span>LangChain</span><span>Redis</span></div>
+          </div>
+        </div>
+
+        <!-- Card 2: Agent Swarm -->
+        <div class="proj-card" data-scene="agent-swarm">
+          <div class="proj-visual" style="background:linear-gradient(135deg,#0a2540,#1a4070);"></div>
+          <div class="proj-body">
+            <div class="proj-tag">Multi-Agent Systems</div>
+            <div class="proj-name">Autonomous Research Agents</div>
+            <div class="proj-desc">Orchestrated specialized agents for information gathering, fact-checking, and synthesis using the Agno framework.</div>
+            <div class="proj-stack"><span>Agno</span><span>Python</span><span>OpenAI</span><span>ChromaDB</span></div>
+          </div>
+        </div>
+
+        <!-- Card 3: Maritime -->
+        <div class="proj-card" data-scene="maritime">
+          <div class="proj-visual" style="background:linear-gradient(135deg,#0f2027,#203a43);"></div>
+          <div class="proj-body">
+            <div class="proj-tag">Maritime AI</div>
+            <div class="proj-name">Real-Time Vessel Intelligence</div>
+            <div class="proj-desc">Computational geometry engine for instantaneous port-call detection and predictive ETA modeling with AIS data.</div>
+            <div class="proj-stack"><span>Python</span><span>Selenium</span><span>NumPy</span><span>SQL</span></div>
+          </div>
+        </div>
+
+        <!-- Card 4: Banking/Security -->
+        <div class="proj-card" data-scene="banking">
+          <div class="proj-visual" style="background:linear-gradient(135deg,#1a0a2e,#3d1f6d);"></div>
+          <div class="proj-body">
+            <div class="proj-tag">Cloud Infra</div>
+            <div class="proj-name">Serverless AI Ingestion Pipeline</div>
+            <div class="proj-desc">AWS Lambda pipeline with OpenSearch indexing, provisioned with Terraform, deployed via ArgoCD in regulated banking infra.</div>
+            <div class="proj-stack"><span>AWS Lambda</span><span>Terraform</span><span>OpenSearch</span><span>ArgoCD</span></div>
+          </div>
+        </div>
+
+        <!-- Card 5: Forecasting -->
+        <div class="proj-card" data-scene="forecasting">
+          <div class="proj-visual" style="background:linear-gradient(135deg,#0d1117,#1e3a5f);"></div>
+          <div class="proj-body">
+            <div class="proj-tag">Deep Learning</div>
+            <div class="proj-name">Attention-Based Forecasting</div>
+            <div class="proj-desc">MultiHeadedAttention time-series model achieving 20% forecast improvement for maritime vessel arrivals.</div>
+            <div class="proj-stack"><span>TensorFlow</span><span>ClickHouse</span><span>DuckDB</span></div>
+          </div>
+        </div>
+
+        <!-- Card 6: EV Routing -->
+        <div class="proj-card" data-scene="ev-routing">
+          <div class="proj-visual" style="background:linear-gradient(135deg,#0a1628,#1a3050);"></div>
+          <div class="proj-body">
+            <div class="proj-tag">Green Tech</div>
+            <div class="proj-name">EV Route Optimizer</div>
+            <div class="proj-desc">Constraint-based EV routing algorithm deployed as interactive web app with OpenStreetMap & HERE Maps.</div>
+            <div class="proj-stack"><span>Flask</span><span>Python</span><span>OSM</span><span>HERE API</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== EDUCATION ==================== -->
+    <section class="section" id="education">
+      <div class="glow-orb orb-a" style="top:0;right:-200px;"></div>
+      <div class="section-header">
+        <span class="section-label">Education</span>
+        <h2 class="section-title">Academic Foundation</h2>
+        <div class="section-divider"></div>
+      </div>
+      <div class="edu-grid">
+        <div class="edu-card">
+          <div class="edu-degree">M.Sc. Industry 4.0</div>
+          <div class="edu-school">National University of Singapore</div>
+          <div class="edu-date">Aug 2024 — Jun 2025</div>
+          <div class="edu-details">Smart Industries & Digital Transformation. Graduate Certificate in Computing Foundations. MSc Study Award recipient.</div>
+        </div>
+        <div class="edu-card">
+          <div class="edu-degree">B.Sc. (Hons)</div>
+          <div class="edu-school">National University of Singapore</div>
+          <div class="edu-date">Aug 2021 — Jun 2025</div>
+          <div class="edu-details">Major in Data Science & Analytics, Minor in Computer Science. NUS Merit Scholar.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== AWARDS ==================== -->
+    <section class="section awards-section" id="awards">
+      <div class="section-header">
+        <span class="section-label">Recognition</span>
+        <h2 class="section-title">Awards & Achievements</h2>
+        <div class="section-divider"></div>
+      </div>
+      <div class="awards-grid">
+        <div class="award-item"><div class="award-icon"><i class="ph ph-trophy"></i></div><div class="award-text"><h4>PSA Code Sprint 2024</h4><p>3rd Runner Up — Top 4 of 93 teams</p></div></div>
+        <div class="award-item"><div class="award-icon"><i class="ph ph-medal"></i></div><div class="award-text"><h4>NUS-NCS Innovation Challenge</h4><p>Finalist — Top 8 of 80 teams</p></div></div>
+        <div class="award-item"><div class="award-icon"><i class="ph ph-crown"></i></div><div class="award-text"><h4>MaritimeONE Digital Challenge</h4><p>Champions — PSA Cargo Solutions (2022)</p></div></div>
+        <div class="award-item"><div class="award-icon"><i class="ph ph-globe-hemisphere-east"></i></div><div class="award-text"><h4>MPA Global Internship Award</h4><p>Maritime Port Authority — 2024</p></div></div>
+        <div class="award-item"><div class="award-icon"><i class="ph ph-graduation-cap"></i></div><div class="award-text"><h4>MSc Industry 4.0 Study Award</h4><p>AY2024/2025</p></div></div>
+        <div class="award-item"><div class="award-icon"><i class="ph ph-star"></i></div><div class="award-text"><h4>NUS Merit Scholar</h4><p>Undergraduate Scholarship</p></div></div>
+      </div>
+    </section>
+
+    <!-- ==================== RESUME ==================== -->
+    <section class="section resume-section" id="resume">
+      <div class="section-header">
+        <span class="section-label">Resume</span>
+        <h2 class="section-title">Download My Resume</h2>
+        <div class="section-divider"></div>
+      </div>
+      <div class="resume-wrap">
+        <div class="resume-highlights">
+          <div class="resume-hl-item">
+            <span class="resume-hl-num">3+</span>
+            <span class="resume-hl-lbl">Years Experience</span>
+          </div>
+          <div class="resume-hl-item">
+            <span class="resume-hl-num">10+</span>
+            <span class="resume-hl-lbl">Projects Shipped</span>
+          </div>
+          <div class="resume-hl-item">
+            <span class="resume-hl-num">25+</span>
+            <span class="resume-hl-lbl">Technologies</span>
+          </div>
+          <div class="resume-hl-item">
+            <span class="resume-hl-num">6+</span>
+            <span class="resume-hl-lbl">Awards Won</span>
+          </div>
+        </div>
+        <div class="resume-desc">
+          <p>Full Stack GenAI Engineer specializing in RAG systems, LLM orchestration, and production AI infrastructure. Currently completing M.Sc. Industry 4.0 at NUS — open to senior engineering and research roles.</p>
+        </div>
+        <a href="A_MUHAMMED_MADHIH_RESUME.pdf" download class="btn-download-resume">
+          <i class="ph ph-file-pdf"></i>
+          Download Resume
+          <i class="ph ph-arrow-down"></i>
+        </a>
+        <p class="resume-note">PDF &nbsp;·&nbsp; Last updated 2025</p>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT ==================== -->
+    <section class="section" id="contact">
+      <div class="glow-orb orb-b" style="top:30%;right:-150px;"></div>
+      <div class="section-header">
+        <span class="section-label">Contact</span>
+        <h2 class="section-title">Let's Build Something<br>Extraordinary</h2>
+        <div class="section-divider"></div>
+      </div>
+      <div class="contact-wrap">
+        <div class="contact-form">
+          <div class="form-row">
+            <div class="form-group"><label>Name</label><input type="text" placeholder="Your name"></div>
+            <div class="form-group"><label>Email</label><input type="email" placeholder="your@email.com"></div>
+          </div>
+          <div class="form-group"><label>Message</label><textarea placeholder="Tell me about your project..."></textarea></div>
+          <button class="btn-submit"><i class="ph ph-paper-plane-tilt"></i> Send Message</button>
+        </div>
+        <div class="contact-socials">
+          <a href="https://github.com/madhih2000" target="_blank" class="social-link"><i class="ph ph-github-logo"></i></a>
+          <a href="https://linkedin.com/in/a-muhammed-madhih/" target="_blank" class="social-link"><i class="ph ph-linkedin-logo"></i></a>
+          <a href="mailto:ammadhih@gmail.com" class="social-link"><i class="ph ph-envelope-simple"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+      <div class="footer-links">
+        <a href="#hero">Home</a>
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-copy">&copy; 2025 A Muhammed Madhih. Engineered with precision.</div>
+    </footer>
+  </div>
+
+  <!-- Main Script (ES Module) -->
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
